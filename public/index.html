@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaman Çizelgesi</title>
+  <meta name="description" content="ALES, YDS, YÖKDİL, KPSS ve askerlik celp tarihleri tek bir zaman çizelgesinde.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zaman Çizelgesi">
+  <meta property="og:description" content="ALES, YDS, YÖKDİL, KPSS ve askerlik celp tarihleri tek bir zaman çizelgesinde.">
+  <meta property="og:url" content="https://planla.furkanpasa.com/">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="theme-color" content="#252843">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="baslik-blok">
+      <h1 id="baslik">Zaman Çizelgesi</h1>
+      <span id="guncelleme" class="guncelleme" hidden></span>
+    </div>
+    <div class="controls">
+      <span class="lejant" title="Henüz açıklanmamış, önceki yılın düzenine göre tahmin edilen tarihler"><i></i>Kesikli = tahmini</span>
+      <button id="btnBugun" title="Bugüne git">Bugün</button>
+      <div class="zoom">
+        <button id="btnUzak" title="Uzaklaştır">−</button>
+        <button id="btnVarsayilan" title="Varsayılana dön">7 / 9</button>
+        <button id="btnYakin" title="Yakınlaştır">+</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="upcoming" id="yaklasanlar"></div>
+
+  <div class="scroller" id="scroller">
+    <div class="canvas" id="canvas"></div>
+  </div>
+
+  <div class="errors" id="hatalar" hidden></div>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
