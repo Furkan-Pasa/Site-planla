@@ -372,13 +372,30 @@
   scroller.addEventListener("mouseleave", () => (tip.hidden = true));
 
   // ---------- başlat ----------
+  // kısayol satırı: önce uzun yazı, sığmazsa kısa yazı, o da sığmazsa gizle
+  const KISAYOL_UZUN = "Tekerlek: yatay · Shift + tekerlek: dikey · Ctrl + tekerlek: yakınlaştır";
+  const KISAYOL_KISA = "Tekerlek: yatay · Shift: dikey · Ctrl: yakınlaştır";
+  function kisayolSigdir() {
+    const el = $("kisayol");
+    if (!el) return;
+    el.classList.remove("sigmiyor");
+    for (const yazi of [KISAYOL_UZUN, KISAYOL_KISA]) {
+      el.textContent = yazi;
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+    }
+    el.classList.add("sigmiyor");
+  }
+
   labelWOku();
   render();
   zoomGoster();
+  kisayolSigdir();
+  if (document.fonts) document.fonts.ready.then(kisayolSigdir); // font yüklenince genişlikler değişebilir
   scrollToDay(nowDn());
 
   // ekran genişliği değişip sol sütun daralır/genişlerse yeniden çiz
   window.addEventListener("resize", () => {
+    kisayolSigdir();
     const eski = LABEL_W;
     labelWOku();
     if (LABEL_W === eski) return;
