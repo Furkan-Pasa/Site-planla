@@ -332,12 +332,20 @@
   });
   window.addEventListener("pointerup", () => { drag = null; scroller.classList.remove("dragging"); });
 
-  // fare tekerleği: dikey hareketi yatay kaydırmaya çevir (Ctrl ile yakınlaştır)
+  // fare tekerleği: tekerlek hep sağa-sola kaydırır · Shift + tekerlek: yukarı-aşağı · Ctrl + tekerlek: yakınlaştır
+  // (touchpad'de iki parmakla yana kaydırma olduğu gibi çalışır)
   scroller.addEventListener("wheel", (e) => {
     if (e.ctrlKey) { e.preventDefault(); setZoom(e.deltaY < 0 ? 1 : -1); return; }
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey && scroller.scrollHeight <= scroller.clientHeight + 2) {
+    const carpan = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? scroller.clientHeight : 1; // satır / sayfa birimini piksele çevir
+    if (e.shiftKey) {
+      // bazı tarayıcılar Shift'li tekerleği zaten yatay (deltaX) gönderir
       e.preventDefault();
-      scroller.scrollLeft += e.deltaY;
+      scroller.scrollTop += (e.deltaY || e.deltaX) * carpan;
+      return;
+    }
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      scroller.scrollLeft += e.deltaY * carpan;
     }
   }, { passive: false });
 
