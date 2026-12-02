@@ -8,6 +8,7 @@ public/
 ├── style.css
 ├── app.js       çizelgeyi çizen kod
 ├── data.js      tarihler (düzenlenecek dosya)
+├── favicon.svg
 └── fonts/       Poppins (sayfayla birlikte geliyor, dışarıdan yüklenmiyor)
 ```
 
@@ -49,7 +50,7 @@ Statik dosya sunan her yer uygun:
 - **GitHub Pages:** yayın klasörü olarak sadece repo kökü ya da `docs/` seçilebiliyor, `public/` seçilemiyor. Ya `public` klasörünün adı `docs` yapılır (o zaman bu belgedeki `public` geçen yerler de `docs` olur) ya da bir GitHub Actions iş akışıyla `public/` yayınlanır.
 - **Kendi sunucu:** web sunucusunun kök klasörü `public/` olarak ayarlanır.
 
-Kendi sunucuda dikkat edilecek tek şey: kök klasör **repo kökü değil `public/` olmalı.**
+Kendi sunucuda dikkat edilecek tek şey: kök klasör **repo kökü değil `public/` olmalı**, aksi halde `.git` klasörü dışarıdan okunabilir.
 
 Örnek Caddy ayarı:
 
@@ -58,14 +59,16 @@ planla.example.com {
 	root * /var/www/planla/public
 	header {
 		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-		Cache-Control "no-cache"
+		>Cache-Control "no-cache, no-transform"
 	}
 	file_server
 }
 ```
 
 - `Content-Security-Policy` sayfanın yalnızca kendi dosyalarını yüklemesine izin verir, ek bir güvenlik katmanı. Zorunlu değil; dışarıdan bir kaynak (CDN, font, analytics) eklenirse buraya da eklenmesi gerekir.
-- `Cache-Control "no-cache"` güncellemeden sonra eski dosyaların görünmemesini sağlar.
+- `no-cache` güncellemeden sonra eski dosyaların görünmemesini sağlar.
+- `no-transform` aradaki servislerin (CDN, proxy) sayfayı değiştirmesini engeller. Örneğin Cloudflare sayfaya kendi script'ini eklemez (eklese CSP onu engeller, konsolda hata çıkar).
+- Baştaki `>` başlığın yanıt yazılırken konmasını sağlar. Böylece `encode` ile sıkıştırma kullanılıyorsa bozulmaz.
 
 ## Güncellemek
 
